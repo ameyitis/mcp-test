@@ -1,0 +1,25 @@
+version: '3.9'
+
+services:
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-dev-secret}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+      - DB_PATH=/data/db.sqlite
+    volumes:
+      - db_data:/data
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=${API_BASE_URL:-http://localhost:8000}
+    depends_on:
+      - api
+
+volumes:
+  db_data:
